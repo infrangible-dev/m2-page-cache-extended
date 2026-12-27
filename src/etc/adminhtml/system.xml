@@ -2,7 +2,7 @@
 
 <!--
  * @author      Andreas Knollmann
- * @copyright   Copyright (c) 2014-2025 Softwareentwicklung Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
@@ -14,10 +14,11 @@
             <resource>Infrangible_PageCacheExtended::config_infrangible_pagecachextended</resource>
             <group id="settings" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Settings</label>
-                <field id="checks" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="checks" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Checks</label>
+                    <comment>Each check compares a value of the request with a regular expression, for example ^summer$. If it matches, the visitor gets separate versions of the pages in the cache. With "Collect", this also applies to the following pages.</comment>
                     <frontend_model>Infrangible\PageCacheExtended\Block\Adminhtml\Form\Field\Checks</frontend_model>
-                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                    <backend_model>Infrangible\PageCacheExtended\Model\Config\Backend\Checks</backend_model>
                 </field>
             </group>
         </section>
